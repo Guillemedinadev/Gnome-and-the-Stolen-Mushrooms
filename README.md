@@ -1,4 +1,4 @@
-# Gnome & the Stolen Mushrooms
+# Gnome and the Stolen Mushrooms
 
 An isometric 3D platformer where a brave gnome embarks on a journey to recover his stolen mushrooms.
 
@@ -6,21 +6,28 @@ An isometric 3D platformer where a brave gnome embarks on a journey to recover h
 
 ### Features implemented
 
-- Basic player movement system
+- Rigidbody-based player movement system
 - Smooth isometric camera follow system
-- Input system integration
-
-## Current playable state
-
-A simple prototype where the player can move freely in a test environment.
+- Input system integration (Unity New Input System)
 
 ## Controls
 
-- WASD / Left stick → Move
+- WASD / Arrow keys / Gamepad(left joystick) → Move
 - Camera follows the player automatically
 
 ![Gameplay Phase 1](Gif/Phase1_Gnome.gif)
 
+## System Update
+
+The movement system was changed from a Rigidbody-based approach to a CharacterController-based system to improve precision and control for platforming mechanics.
+
 ## Next step
 
-Phase 2: Platforming core (jump system, double jump, gravity tuning, coyote time, basic platforms)
+Phase 2: Platforming core system(in progress)
+
+- Jump system
+- Coyote time
+- Jump buffer
+- Gravity tuning
+- Double jump
+- Basic platforms
