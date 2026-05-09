@@ -1,0 +1,15 @@
+Copyright (c) 2026 Guillermo Medina
+
+All rights reserved.
+
+This repository is publicly available for educational and portfolio purposes only.
+
+You may not:
+- redistribute this project
+- reuse source code or assets
+- create derivative works
+- use this project commercially
+
+No license is granted for the use, modification, or distribution of any part of this project.
+
+Some third-party assets may be subject to their own licenses.

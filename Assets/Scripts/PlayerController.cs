@@ -5,7 +5,7 @@ using UnityEngine.Windows;
 public class PlayerController : MonoBehaviour
 {
     public float speed = 6f;
-    public float jumpHeight = 2.1f;
+    public float jumpHeight = 4.5f;
 
     public float acceleration = 30f;
     private float gravity = -9.82f;
@@ -22,6 +22,7 @@ public class PlayerController : MonoBehaviour
     public int maxJumps = 2;
     public bool doubleJumpKey = true;
     public float jumpMultiplier = 0.8f;
+    public bool hasJump = false;
 
     private CharacterController cc;
     private Vector2 inputVector;//almacena las variable x,y del wasd o joystick
@@ -64,6 +65,7 @@ public class PlayerController : MonoBehaviour
             {
                 vertical = -1f;
                 jumpCounter = 0;
+                hasJump = false;
             }
         }
         else
@@ -77,8 +79,9 @@ public class PlayerController : MonoBehaviour
             Jump(1);
             jumpBufferCounter = 0;
             counterCoyoteTime = 0;
+            hasJump = true;
         }
-        if (jumpCounter < maxJumps && jumpBufferCounter > 0 && doubleJumpKey)
+        if (jumpCounter < maxJumps && jumpBufferCounter > 0 && doubleJumpKey && hasJump)
         {
             Jump(jumpMultiplier);
             jumpCounter++;
@@ -109,7 +112,7 @@ public class PlayerController : MonoBehaviour
 
     public void Jump(float jumpMultipier)
     {
-        vertical = Mathf.Sqrt(jumpHeight * gravity * -2) * jumpMultipier;
+        vertical = Mathf.Sqrt(jumpHeight * gravity/2 * -2) * jumpMultipier;
     }
 
     //Funcion callback que asigna valor a inputVector( Vector2 )
@@ -124,5 +127,4 @@ public class PlayerController : MonoBehaviour
             jumpBufferCounter = jumpBufferValue;
         }
     }
-    
 }
